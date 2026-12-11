@@ -4,7 +4,7 @@ import '../../rrhh/rrhh.css';
 
 const METABASE_URL =
   import.meta.env.VITE_METABASE_URL ||
-  'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/cc3bc779-fddb-4d46-8949-9c6b942dc469';
+  'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/cc3bc779-fddb-4d46-8949-9c6b942dc469';
 
   const MODULOS_FILTRO = [
   {
@@ -17,28 +17,28 @@ const METABASE_URL =
   {
     id: 'inventario',
     label: 'Inventario y Stock',
-    url: 'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/890ea092-419a-46b7-bdfc-30760ad4e77b',
+    url: 'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/890ea092-419a-46b7-bdfc-30760ad4e77b',
     resumen: 'Enfoque en Inventario: Costo Unitario por Estado Item (USD) según sk_estado_item.',
     tip: 'Mostrando únicamente la tarjeta de Inventario.',
   },
   {
     id: 'kardex',
     label: 'Compras y Costos',
-    url: 'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/aa03590a-e699-4ca6-a589-74c9542acbb6',
+    url: 'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/aa03590a-e699-4ca6-a589-74c9542acbb6',
     resumen: 'Enfoque en Movimientos Kardex por Tipo de Evento (USD) según sk_tipo_evento.',
     tip: 'Mostrando únicamente la tarjeta de Movimientos Kardex.',
   },
   {
     id: 'recepcion',
     label: 'Recepción y Calidad',
-    url: 'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/108c1fef-08cd-43c5-9e23-09a786280452',
+    url: 'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/108c1fef-08cd-43c5-9e23-09a786280452',
     resumen: 'Enfoque en Recepción Producto: Recuento Acumulativo por Sede.',
     tip: 'Mostrando únicamente la tarjeta de Recepción Producto.',
   },
   {
     id: 'ventas',
     label: 'Ventas y Margenes',
-    url: 'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/568fc87b-1a8e-44b6-ae2d-df6d1d61f5dc',
+    url: 'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/568fc87b-1a8e-44b6-ae2d-df6d1d61f5dc',
     resumen: 'Enfoque en Ventas: Distribución Fact Ventas (Pastel) con los registros cargados en el DW.',
     tip: 'Mostrando únicamente la gráfica de pastel de Distribución Fact Ventas.',
   },

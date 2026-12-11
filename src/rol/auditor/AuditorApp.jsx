@@ -14,7 +14,7 @@ import '../../rrhh/rrhh.css';
 
 const DASHBOARD_GENERAL_URL =
   import.meta.env.VITE_METABASE_URL ||
-  'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/cc3bc779-fddb-4d46-8949-9c6b942dc469';
+  'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/cc3bc779-fddb-4d46-8949-9c6b942dc469';
 
 const MODULOS_AUDITORIA = [
   {
@@ -26,25 +26,25 @@ const MODULOS_AUDITORIA = [
   {
     id: 'inventario',
     label: 'Inventario y Stock',
-    url: 'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/890ea092-419a-46b7-bdfc-30760ad4e77b',
+    url: 'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/890ea092-419a-46b7-bdfc-30760ad4e77b',
     criterio: 'Verificar costo unitario por estado de ítem (sk_estado_item) y coherencia de existencias.',
   },
   {
     id: 'kardex',
     label: 'Compras y Costos',
-    url: 'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/aa03590a-e699-4ca6-a589-74c9542acbb6',
+    url: 'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/aa03590a-e699-4ca6-a589-74c9542acbb6',
     criterio: 'Revisar montos en USD por tipo de evento (sk_tipo_evento) y trazabilidad de movimientos.',
   },
   {
     id: 'recepcion',
     label: 'Recepción y Calidad',
-    url: 'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/108c1fef-08cd-43c5-9e23-09a786280452',
+    url: 'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/108c1fef-08cd-43c5-9e23-09a786280452',
     criterio: 'Auditar recuento acumulativo por sede y cuadre de ingresos recibidos.',
   },
   {
     id: 'ventas',
     label: 'Ventas y Margenes',
-    url: 'http://metabase-production-b37f7eb6.up.railway.app/public/dashboard/568fc87b-1a8e-44b6-ae2d-df6d1d61f5dc',
+    url: 'https://metabase-production-b37f7eb6.up.railway.app/public/dashboard/568fc87b-1a8e-44b6-ae2d-df6d1d61f5dc',
     criterio: 'Validar distribución de ventas en dw.fact_ventas y correspondencia con los registros cargados.',
   },
 ];
