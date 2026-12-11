@@ -1,23 +1,24 @@
 import axios from 'axios'
 
-// Cliente único para hablar con el backend. La URL sale de .env (VITE_API_URL)
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080',
   headers: {
-    // Evita la página de advertencia de ngrok (plan gratis)
+    'Content-Type': 'application/json',
     'ngrok-skip-browser-warning': 'true',
   },
 })
 
-// Cuando agregues login con JWT, el token se enviará automáticamente
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token')
-  if (token) config.headers.Authorization = `Bearer ${token}`
-  return config
-})
-
-// Devuelve el mensaje de error que mandó Java/PostgreSQL ({"error": "..."})
-export const mensajeError = (e) =>
-  e?.response?.data?.error || e?.message || 'Ocurrió un error inesperado'
+export function mensajeError(err) {
+  if (err?.response?.data?.error) {
+    return err.response.data.error
+  }
+  if (err?.response?.status === 503) {
+    return 'El backend no pudo conectarse a PostgreSQL.'
+  }
+  if (err?.message === 'Network Error') {
+    return 'No se pudo conectar con el servidor. Verifica que Spring Boot / ngrok estén activos.'
+  }
+  return err?.message || 'Ocurrió un error inesperado'
+}
 
 export default api

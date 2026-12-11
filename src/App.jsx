@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import api, { mensajeError } from './api'
+import RRHH from './rrhh/RRHH'
 
 export default function App() {
   const [estado, setEstado] = useState(null)
@@ -13,6 +14,9 @@ export default function App() {
     }
   }
 
+  if (window.location.pathname === '/rrhh') {
+  return <RRHH />
+}
   return (
     <div style={{ fontFamily: 'sans-serif', padding: 24 }}>
       <h1>ERP</h1>
