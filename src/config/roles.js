@@ -8,8 +8,8 @@ import { normalizar } from '../utils/texto';
   solo descarga el código del rol que inició sesión.
 
   Para agregar un rol nuevo:
-    1. Crea su carpeta:  src/rol/<nombre>/   con un componente de entrada (export default).
-    2. Descomenta / agrega una entrada aquí.
+1. Crea su carpeta:  src/rol/<nombre>/   con un componente de entrada (export default).
+2. Descomenta / agrega una entrada aquí.
   Nada más: App.jsx genera las rutas y los guards a partir de este arreglo.
 
   `claves` son los nombres de rol (nombre_rol del login) normalizados:
@@ -31,8 +31,12 @@ export const PANTALLAS = [
     ruta: '/manager',
     Pantalla: lazy(() => import('../rol/manager/ManagerPage')),
   },
+  {
+    claves: ['jefe de recursos humanos'],
+    ruta: '/rrhh',
+    Pantalla: lazy(() => import('../rrhh/RRHH')),
+  },
   // Roles que existen en la base pero todavia no tienen pantalla (van a /sin-pantalla):
-  //   'jefe de recursos humanos' -> ../rol/rrhh/RrhhApp
   //   'auditor general'          -> ../rol/auditor/AuditorApp
   //   'analista power bi'        -> ../rol/bi/BiApp
   // Cuando exista una, agregala aqui con su ruta y su lazy(() => import(...)).
