@@ -34,6 +34,36 @@
   --vt-shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.25);
   --vt-sidebar-w: 256px;
 }
+.vt-search {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db; /* El borde va aquí */
+  border-radius: 8px;
+  padding: 0 12px;
+  background-color: #fff;
+  max-width: 450px;
+  height: 42px; /* Altura fija para que no se vea gigante */
+  box-sizing: border-box;
+  margin-bottom: 16px;
+}
+
+/* Efecto cuando el usuario hace clic para escribir */
+.vt-search:focus-within {
+  border-color: #3b82f6;
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+.vt-search .vt-input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none !important;      /* Quita el borde interior */
+  background: transparent !important; /* Quita el fondo blanco */
+  outline: none !important;     /* Quita el borde azul por defecto del navegador */
+  padding: 0 10px;
+  font-size: 14px;
+  box-shadow: none !important;  /* Quita cualquier sombra que tenga por defecto */
+}
 
 .vt-app,
 .vt-app *,
