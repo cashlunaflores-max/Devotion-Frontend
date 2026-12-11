@@ -18,6 +18,8 @@ export default function Compras() {
   const [buscar, setBuscar] = useState('');
   const [abierta, setAbierta] = useState(null);
   const [nuevo, setNuevo] = useState(false);
+  const [contacto, setContacto] = useState(null); // 'proveedor' | 'agente'
+  const toast = useToast();
   const compras = useApi('/api/compras', { estado });
 
   const filas = useMemo(() => (compras.data || []).filter((c) =>
@@ -29,7 +31,11 @@ export default function Compras() {
       <PageHeader
         title="Compras"
         subtitle="Pedidos a proveedores: desde que se crean hasta que llegan al almacén de Zofri."
-        actions={<button className="mg-btn mg-btn-primary" onClick={() => setNuevo(true)}><Icon name="mas" size={16} />Nuevo pedido</button>}
+        actions={<>
+          <button className="mg-btn mg-btn-ghost" onClick={() => setContacto('proveedor')}><Icon name="mas" size={16} />Proveedor</button>
+          <button className="mg-btn mg-btn-ghost" onClick={() => setContacto('agente')}><Icon name="mas" size={16} />Agente</button>
+          <button className="mg-btn mg-btn-primary" onClick={() => setNuevo(true)}><Icon name="mas" size={16} />Nuevo pedido</button>
+        </>}
       />
       <div className="mg-toolbar">
         <SearchInput value={buscar} onChange={setBuscar} placeholder="Buscar por proveedor, factura o número..." />
@@ -54,6 +60,7 @@ export default function Compras() {
         ]}
       />
 
+      {contacto && <NuevoContacto tipo={contacto} onClose={() => setContacto(null)} onDone={(m) => { toast.success(m); setContacto(null); }} />}
       {nuevo && <NuevoPedido onClose={() => setNuevo(false)} onDone={(id) => { setNuevo(false); compras.reload(); setAbierta(id); }} />}
       {abierta && <CompraDrawer idCompra={abierta} onClose={() => setAbierta(null)} onChanged={compras.reload} />}
     </>
@@ -88,6 +95,28 @@ function NuevoPedido({ onClose, onDone }) {
           {(monedas.data || []).map((m) => <option key={m.id_moneda} value={m.id_moneda}>{m.codigo_iso} · {m.nombre_moneda}</option>)}
         </select>
       </Field>
+    </FormModal>
+  );
+}
+
+// Crea un proveedor (POST /api/proveedores) o un agente logístico (POST /api/agentes). Ambos piden nombre, teléfono y correo.
+function NuevoContacto({ tipo, onClose, onDone }) {
+  const esProv = tipo === 'proveedor';
+  const [f, setF] = useState({ nombre: '', telefono: '', correo: '' });
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const guardar = async () => {
+    const correo = requerido(f.correo, 'Correo');
+    if (!/^\S+@\S+\.\S+$/.test(correo)) throw new Error('El correo no es válido.');
+    const cuerpo = { telefono: requerido(f.telefono, 'Teléfono'), correo };
+    cuerpo[esProv ? 'nombre_proveedor' : 'nombre_agente'] = requerido(f.nombre, 'Nombre');
+    const res = await post(esProv ? '/api/proveedores' : '/api/agentes', cuerpo);
+    onDone(res?.mensaje || `${esProv ? 'Proveedor' : 'Agente'} creado.`);
+  };
+  return (
+    <FormModal title={esProv ? 'Nuevo proveedor' : 'Nuevo agente logístico'} onClose={onClose} onSubmit={guardar} submitLabel={esProv ? 'Crear proveedor' : 'Crear agente'}>
+      <Field label="Nombre" required><input className="mg-input" value={f.nombre} onChange={set('nombre')} autoFocus /></Field>
+      <Field label="Teléfono" required><input className="mg-input" value={f.telefono} onChange={set('telefono')} inputMode="tel" /></Field>
+      <Field label="Correo" required><input className="mg-input" type="email" value={f.correo} onChange={set('correo')} /></Field>
     </FormModal>
   );
 }
