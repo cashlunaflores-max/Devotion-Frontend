@@ -16,6 +16,7 @@ const HistorialVentas = lazy(() => import('./pages/HistorialVentas'));
 const Reservas = lazy(() => import('./pages/Reservas'));
 const Clientes = lazy(() => import('./pages/Clientes'));
 const StockPrecios = lazy(() => import('./pages/StockPrecios'));
+const CatalogoSoloLectura = lazy(() => import('../../components/CatalogoSoloLectura'));
 const Recepciones = lazy(() => import('./pages/Recepciones'));
 
 // `persistente`: se mantiene montada al cambiar de sección para no perder la venta en curso.
@@ -26,6 +27,7 @@ const VISTAS = [
   { id: 'reservas', etiqueta: 'Reservas', titulo: 'Reservas de clientes', icono: '🔖', Componente: Reservas },
   { id: 'clientes', etiqueta: 'Clientes', titulo: 'Clientes', icono: '👥', Componente: Clientes },
   { id: 'stock', etiqueta: 'Stock y precios', titulo: 'Stock y precios de la tienda', icono: '📦', Componente: StockPrecios },
+  { id: 'catalogo', etiqueta: 'Catálogo', titulo: 'Catálogo de productos', icono: '📚', Componente: CatalogoSoloLectura },
   { id: 'recepciones', etiqueta: 'Recepciones', titulo: 'Recepción de traslados', icono: '🚚', Componente: Recepciones },
 ];
 

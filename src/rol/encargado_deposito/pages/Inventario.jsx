@@ -48,7 +48,7 @@ function Stock({ usuario }) {
                       <td className="ed-der"><strong>{num(f.stock_disponible)}</strong></td>
                       <td className="ed-der">{num(f.stock_reservado)}</td>
                       <td className="ed-der">{num(f.stock_en_transito)}</td>
-                      <td className="ed-der">{f.stock_bloqueado > 0 ? <Badge tono="rojo" texto={num(f.stock_bloqueado)} /> : 0}</td>
+                      <td className="ed-der">{f.stock_bloqueado > 0 ?  <Badge tono="rojo" texto={num(f.stock_bloqueado)} /> : 0}</td>
                       <td className="ed-der">{num(f.stock_minimo)}</td>
                       <td>{f.alerta_stock_minimo ? <Badge estado="alerta" texto="Reabastecer" /> : <Badge estado="ok" texto="Normal" />}</td>
                     </tr>

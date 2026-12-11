@@ -14,7 +14,7 @@ Lo demás (usuarios de prueba, productos, compra, traslado, venta, reclamos) lo 
 
 ## Cómo correrlas
 1. En `DevotionFrontend/.env` pon `BASE_URL` (la URL de ngrok o `http://localhost:8080`). Con el backend corriendo.
-2. `npm install` (solo la primera vez) y luego `npm test`.
+2. `npm install` y  (solo la primera vez) y luego `npm test`.
 
 ## Qué cubren
 Los 84 endpoints del documento Devotion_Endpoints, en el orden real del negocio:

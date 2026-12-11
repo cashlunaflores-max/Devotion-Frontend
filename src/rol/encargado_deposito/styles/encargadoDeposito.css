@@ -181,6 +181,16 @@
 .ed-tabla-wrap { overflow-x: auto; border: 1px solid var(--ed-borde); border-radius: 10px; }
 .ed-tabla { width: 100%; border-collapse: collapse; background: #fff; }
 .ed-tabla th { background: #f8fafc; color: var(--ed-tenue); font-size: 12.5px; font-weight: 700; text-align: left; padding: 11px 14px; white-space: nowrap; border-bottom: 1px solid var(--ed-borde); }
+.ed-tabla th.ed-der {
+  text-align: right;
+}
+.ed-tabla td.ed-der > * {
+  display: inline-block; /* Obliga al Badge a respetar el text-align: right del padre */
+}
+.ed-tabla th.ed-der,
+.ed-tabla td.ed-der {
+  padding-right: 24px; 
+}
 .ed-tabla td { padding: 11px 14px; border-bottom: 1px solid #eef2f7; vertical-align: middle; }
 .ed-tabla tbody tr:last-child td { border-bottom: 0; }
 .ed-tabla tbody tr:hover { background: #f8fafc; }

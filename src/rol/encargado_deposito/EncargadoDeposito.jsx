@@ -11,6 +11,7 @@ const Resumen = lazy(() => import('./pages/Resumen'));
 const Recepciones = lazy(() => import('./pages/Recepciones'));
 const Inventario = lazy(() => import('./pages/Inventario'));
 const Traslados = lazy(() => import('./pages/Traslados'));
+const CatalogoSoloLectura = lazy(() => import('../../components/CatalogoSoloLectura'));
 const Reclamos = lazy(() => import('./pages/Reclamos'));
 
 const SECCIONES = [
@@ -19,9 +20,10 @@ const SECCIONES = [
   { id: 'inventario', titulo: 'Inventario', icono: '📦', desc: 'Stock por producto y unidades individuales' },
   { id: 'traslados', titulo: 'Traslados', icono: '🚚', desc: 'Despacha ítems del almacén a las tiendas' },
   { id: 'reclamos', titulo: 'Reclamos', icono: '⚠️', desc: 'Faltantes y productos dañados' },
+  { id: 'catalogo', titulo: 'Catálogo', icono: '📚', desc: 'Productos, marcas y categorías' },
 ];
 
-const PAGINAS = { resumen: Resumen, recepciones: Recepciones, inventario: Inventario, traslados: Traslados, reclamos: Reclamos };
+const PAGINAS = { resumen: Resumen, recepciones: Recepciones, inventario: Inventario, traslados: Traslados, reclamos: Reclamos, catalogo: CatalogoSoloLectura };
 
 export default function EncargadoDeposito({ usuario, onSalir }) {
   const [seccion, setSeccion] = useState('resumen');

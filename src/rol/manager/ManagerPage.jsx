@@ -21,7 +21,7 @@ export default function ManagerPage({ usuario: user, onSalir: onLogout }) {
 
   const paginas = {
     dashboard: <Dashboard onNavigate={setSeccion} />,
-    catalogo: <Catalogo />,
+    catalogo: <Catalogo usuario={user} />,
     precios: <Precios user={user} />,
     compras: <Compras />,
     inventario: <Inventario />,

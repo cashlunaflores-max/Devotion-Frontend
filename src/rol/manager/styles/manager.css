@@ -315,3 +315,57 @@
 @media (prefers-reduced-motion: reduce) {
   .mg-app *, .mg-overlay, .mg-dialog { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Catálogo: filtros avanzados, acciones y ficha de producto ---------- */
+.mg-app.mg-embed { display: block; min-height: 0; background: transparent; }
+.mg-row-actions { display: inline-flex; gap: 2px; justify-content: flex-end; }
+.mg-btn-icon:disabled { opacity: .35; cursor: not-allowed; }
+.mg-pop-wrap { position: relative; }
+.mg-pop { position: absolute; z-index: 40; top: calc(100% + 8px); left: 0; width: min(420px, 92vw); background: var(--mg-surface); border: 1px solid var(--mg-line); border-radius: var(--mg-radius); box-shadow: 0 18px 40px -12px rgba(15, 23, 42, .28); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.mg-count { margin-left: 4px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: rgba(255, 255, 255, .25); font-size: 12px; font-weight: 800; display: inline-grid; place-items: center; }
+.mg-notice { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: var(--mg-primary-l); color: var(--mg-primary-d); font-weight: 600; font-size: 13px; }
+.mg-notice > span { flex: 1; }
+.mg-notice-warn { background: var(--mg-amber-l); color: #7A4C02; }
+.mg-link { border: 0; background: none; color: inherit; font-weight: 800; text-decoration: underline; padding: 0; }
+.mg-ficha { display: flex; flex-direction: column; gap: 20px; }
+.mg-img-box {
+  width: 100%;
+  max-width: 360px;          /* evita que se estire demasiado */
+  aspect-ratio: 1 / 1;       /* cuadrada */
+  margin-inline: auto;       /* centrada */
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid var(--mg-line);
+  background: linear-gradient(135deg, #F7F9FD, #EDF1F9);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 14px;
+  overflow: hidden;
+}
+.mg-img-box img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.mg-img-box-sm { height: 150px; }
+.mg-ficha-titulo { font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.mg-ficha-sub { color: var(--mg-muted); margin-top: 2px !important; font-weight: 600; }
+.mg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mg-ficha-h { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mg-muted); display: flex; align-items: center; gap: 8px; }
+.mg-specs { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mg-specs > div { background: #F7F9FD; border: 1px solid var(--mg-line); border-radius: 10px; padding: 10px 12px; }
+.mg-specs dt { font-size: 12px; color: var(--mg-muted); font-weight: 700; }
+.mg-specs dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.mg-resenias { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.mg-resenias li { border: 1px solid var(--mg-line); border-radius: 10px; padding: 10px 12px; }
+.mg-resenias li > div { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.mg-resenias p { margin: 4px 0 0 !important; color: #334155; }
+.mg-stars { color: #CBD5E1; letter-spacing: 1px; white-space: nowrap; }
+.mg-stars .on { color: #F5A524; }
+.mg-sub-inline { font-weight: 700; text-transform: none; letter-spacing: 0; }
+.mg-ficha-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--mg-muted); font-size: 12px; border-top: 1px solid var(--mg-line); padding-top: 12px; }
+.mg-ficha-vacia { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.mg-ficha-vacia span { color: var(--mg-muted); }
+.mg-fila-titulo { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.mg-inline-2 { display: grid; grid-template-columns: 1fr 90px; gap: 8px; }
+.mg-inline-3 { display: grid; grid-template-columns: 1fr 1fr 36px; gap: 8px; align-items: center; }
+.mg-resenia-form { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--mg-line); border-radius: 10px; }
+.mg-resenia-form .mg-inline-3 { grid-template-columns: 1fr 100px 36px; }
+@media (max-width: 640px) { .mg-specs { grid-template-columns: 1fr; } .mg-img-box { height: 220px; } }
