@@ -36,6 +36,11 @@ export const PANTALLAS = [
     ruta: '/rrhh',
     Pantalla: lazy(() => import('../rrhh/RRHH')),
   },
+  {
+    claves: ['analista power bi', 'analista'],
+    ruta: '/bi',
+    Pantalla: lazy(() => import('../rol/bi/BiApp')),
+  },
   // Roles que existen en la base pero todavia no tienen pantalla (van a /sin-pantalla):
   //   'auditor general'          -> ../rol/auditor/AuditorApp
   //   'analista power bi'        -> ../rol/bi/BiApp
